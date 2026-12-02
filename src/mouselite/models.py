@@ -51,5 +51,5 @@ def get_model(
 ):
     """Inference-ready model, using the mouselite weights unless `checkpoint` is given."""
     model = build_model(kind, size, weights=checkpoint or MOUSELITE)
-    model.inference(compile=compile, batch_size=batch_size, dtype=dtype)
+    model = model.inference(compile=compile, batch_size=batch_size, dtype=dtype)
     return model
