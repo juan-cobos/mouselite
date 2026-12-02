@@ -55,6 +55,7 @@ def train(
             instead of copying them.
         **kwargs: Forwarded to rfdetr's `train` (e.g. `lr`, `resolution`, `device`).
     """
+    import matplotlib.pyplot as plt
     from rfdetr.visualize import plot_metrics
 
     from mouselite.format import prepare_dataset
@@ -99,10 +100,12 @@ def train(
     info["status"], info["finished"] = "finished", _now()
     write_run_info(output_dir, info)
     save_run(output_dir)
-    plot_metrics(
+    figure = plot_metrics(
         str(output_dir / "metrics.csv"),
         output_path=str(output_dir / "metrics.png"),
     )
+    # Only save it: left open, notebooks would draw the full-size figure under the cell
+    plt.close(figure)
     return output_dir
 
 
