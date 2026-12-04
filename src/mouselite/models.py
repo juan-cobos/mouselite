@@ -1,6 +1,12 @@
+from __future__ import annotations
+
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from huggingface_hub import hf_hub_download
+
+if TYPE_CHECKING:
+    from rfdetr import RFDETR, RFDETRInference
 
 MODELS = {
     "detection": {
@@ -29,16 +35,22 @@ BASE = "base"  # rfdetr's own pretrained weights, the fine-tuning starting point
 MOUSELITE = "mouselite"  # our fine-tuned weights from HF_REPO_ID
 
 
-def build_model(kind: str, size: str = "medium", weights: str | Path = MOUSELITE):
+def build_model(
+    kind: str,
+    size: str = "medium",
+    weights: str | Path = MOUSELITE,
+    device: str | None = None,
+) -> RFDETR:
     """Construct the rfdetr model with `weights`: BASE, MOUSELITE or a local checkpoint."""
     import rfdetr
 
     cls = getattr(rfdetr, MODELS[kind] if kind == "keypoints" else MODELS[kind][size])
+    kwargs = {} if device is None else {"device": device}
     if weights == BASE:
-        return cls()  # rfdetr downloads its default pretrain_weights itself
+        return cls(**kwargs)  # rfdetr downloads its default pretrain_weights itself
     if weights == MOUSELITE:
         weights = hf_hub_download(HF_REPO_ID, WEIGHTS[kind].format(size=size))
-    return cls(pretrain_weights=str(weights))
+    return cls(pretrain_weights=str(weights), **kwargs)
 
 
 def get_model(
@@ -48,8 +60,8 @@ def get_model(
     dtype: str = "float32",
     batch_size: int = 1,
     compile: bool = False,
-):
+    device: str | None = None,
+) -> RFDETRInference:
     """Inference-ready model, using the mouselite weights unless `checkpoint` is given."""
-    model = build_model(kind, size, weights=checkpoint or MOUSELITE)
-    model = model.inference(compile=compile, batch_size=batch_size, dtype=dtype)
-    return model
+    model = build_model(kind, size, weights=checkpoint or MOUSELITE, device=device)
+    return model.inference(compile=compile, batch_size=batch_size, dtype=dtype)
