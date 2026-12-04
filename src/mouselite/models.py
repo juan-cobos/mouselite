@@ -45,7 +45,7 @@ def build_model(
     import rfdetr
 
     cls = getattr(rfdetr, MODELS[kind] if kind == "keypoints" else MODELS[kind][size])
-    kwargs = {} if device is None else {"device": device}
+    kwargs = {} if device in (None, "auto") else {"device": device}
     if weights == BASE:
         return cls(**kwargs)  # rfdetr downloads its default pretrain_weights itself
     if weights == MOUSELITE:

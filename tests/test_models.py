@@ -70,8 +70,9 @@ def test_device_is_forwarded(fake_rfdetr, weights) -> None:
     assert model.kwargs["device"] == "cpu"
 
 
-def test_device_defaults_to_rfdetr_choice(fake_rfdetr) -> None:
-    model = build_model("detection", "nano", weights=BASE)
+@pytest.mark.parametrize("device", [None, "auto"])
+def test_device_defaults_to_rfdetr_choice(fake_rfdetr, device) -> None:
+    model = build_model("detection", "nano", weights=BASE, device=device)
     assert "device" not in model.kwargs
 
 
