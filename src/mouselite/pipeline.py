@@ -8,7 +8,6 @@ from typing import Protocol
 import cv2
 import numpy as np
 import supervision as sv
-from supervision.annotators.utils import resolve_color
 from supervision.dataset.formats.coco import (
     classes_to_coco_categories,
     detections_to_coco_annotations,
@@ -109,7 +108,12 @@ class MetaAnnotator:
         self.box_annotator = sv.BoxAnnotator(color_lookup=sv.ColorLookup.TRACK)
         self.mask_annotator = sv.MaskAnnotator(color_lookup=sv.ColorLookup.TRACK)
         self.label_annotator = sv.LabelAnnotator(color_lookup=sv.ColorLookup.TRACK)
-        self.kp_annotator = sv.VertexAnnotator()
+        # KeyPoints carry no tracker_id, so keypoint annotators reject TRACK lookup.
+        # Instead we pass tracker_id as class_id and use CLASS lookup with the box
+        # palette, which resolves to the same per-track colors.
+        self.kp_annotator = sv.VertexAnnotator(
+            color=self.box_annotator.color, color_lookup=sv.ColorLookup.CLASS
+        )
 
     def annotate(self, frame: np.ndarray, detections: sv.Detections) -> np.ndarray:
         labels = [f"#{tracker_id}" for tracker_id in detections.tracker_id]
@@ -122,17 +126,9 @@ class MetaAnnotator:
             keypoints = sv.KeyPoints(
                 xy=np.asarray(detections.data["keypoints_xy"], dtype=np.float32),
                 visible=detections.data.get("keypoints_visible"),
+                class_id=detections.tracker_id,
             )
-            # VertexAnnotator has no per-track color_lookup, so draw one skeleton at a
-            # time, resolving each one's color the same way box/label annotators do.
-            for i in range(len(keypoints)):
-                self.kp_annotator.color = resolve_color(
-                    self.box_annotator.color,
-                    detections,
-                    i,
-                    color_lookup=sv.ColorLookup.TRACK,
-                )
-                frame = self.kp_annotator.annotate(frame, keypoints[i])
+            frame = self.kp_annotator.annotate(frame, keypoints)
 
         return frame
 
