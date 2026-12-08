@@ -53,6 +53,8 @@ nav:
   - How it works: how-it-works.md
   - Trackers: trackers.md
   - Fine-tuning: training.md
+  - Examples:
+     - "Lightning Pose": examples/train_facemap_lightning_pose.ipynb
   - CLI reference: cli.md
   - Python API: python-api.md
   - Development: development.md
@@ -77,6 +79,9 @@ markdown_extensions:
 
 plugins:
   - search
+  - mkdocs-jupyter:
+      execute: false
+      include_source: true
 
 extra:
   social:

@@ -108,6 +108,12 @@ mouselite run video.mp4 --kind keypoints --checkpoint output/<timestamp>/checkpo
 See [Fine-tuning](https://juan-cobos.github.io/mouselite/training/) for the options and
 what the conversion does.
 
+For a worked example in Python, the notebook
+[`examples/train_facemap_lightning_pose.ipynb`](examples/train_facemap_lightning_pose.ipynb)
+([open in Colab](https://colab.research.google.com/github/juan-cobos/mouselite/blob/main/examples/train_facemap_lightning_pose.ipynb)) fine-tunes on the
+[Facemap](https://huggingface.co/datasets/paninski-lab/facemap) Lightning Pose project,
+from download to predictions on a held-out video.
+
 ## Python API
 
 The CLI is a thin wrapper over three pieces: a model, a tracker, and a `Pipeline` that

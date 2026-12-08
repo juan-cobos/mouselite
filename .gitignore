@@ -21,3 +21,4 @@ mtmb_dataset/
 
 # MkDocs build output
 site/
+.cache/

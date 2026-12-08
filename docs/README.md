@@ -19,6 +19,7 @@ eye, a COCO export, and CSV tables of positions and per-track statistics.
 | [How it works](how-it-works.md) | understand what happens to a frame between the video and the export |
 | [Trackers](trackers.md) | pick a tracker and tune it for your recordings |
 | [Fine-tuning](training.md) | train on your own frames when the released models fall short |
+| [Examples](examples/train_facemap_lightning_pose.ipynb) | follow a worked notebook, from a Lightning Pose project to predictions |
 | [CLI reference](cli.md) | see every command and option |
 | [Python API](python-api.md) | drive the pipeline, and analyse an export, from Python |
 | [Development](development.md) | run the tests, lint, or change the package |

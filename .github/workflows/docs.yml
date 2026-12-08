@@ -3,7 +3,7 @@ name: docs
 on:
   push:
     branches: [main]
-    paths: [docs/**, mkdocs.yml, .github/workflows/docs.yml]
+    paths: [docs/**, examples/*.ipynb, mkdocs.yml, .github/workflows/docs.yml]
   workflow_dispatch:
 
 permissions:
@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
-      - run: uvx --with mkdocs-material mkdocs build --strict
+      - run: uvx --with mkdocs-material --with mkdocs-jupyter mkdocs build --strict
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

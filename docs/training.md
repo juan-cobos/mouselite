@@ -61,6 +61,13 @@ column is honoured). `--from` is refused for
 `--kind segmentation`, since pose projects have no masks; `mouselite list-formats`
 prints the accepted formats.
 
+For a worked example end to end, the notebook
+[Lightning Pose example](examples/train_facemap_lightning_pose.ipynb)
+([open in Colab](https://colab.research.google.com/github/juan-cobos/mouselite/blob/main/examples/train_facemap_lightning_pose.ipynb)) downloads the
+[Facemap](https://huggingface.co/datasets/paninski-lab/facemap) Lightning Pose project,
+inspects its labels, fine-tunes on it from Python, plots the training metrics and runs
+the new weights on a held-out video.
+
 ## What you get
 
 ```
@@ -101,4 +108,4 @@ mouselite run video.mp4 --kind keypoints --checkpoint output/<timestamp>/checkpo
 | `--device` | auto | `cuda`, `cpu`, … |
 
 Anything RF-DETR's `train` accepts beyond these — `keypoint_oks_sigmas`,
-`grad_accum_steps`, … — is reachable from the [Python API](python-api.md#mouselitetrain).
+`grad_accum_steps`, … — is reachable from the [Python API](python-api.md#mouselitetraining).

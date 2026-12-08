@@ -84,7 +84,7 @@ The pages in `docs/` are built with [MkDocs](https://www.mkdocs.org/) and the
 `mkdocs.yml`. Preview with live reload, no install required:
 
 ```bash
-uvx --with mkdocs-material mkdocs serve
+uvx --with mkdocs-material --with mkdocs-jupyter mkdocs serve
 ```
 
 then open <http://127.0.0.1:8000>. `mkdocs build --strict` fails on broken links
@@ -92,8 +92,13 @@ and missing anchors, so run it before committing. The theme colours come from th
 logo and live in `docs/stylesheets/extra.css`; the artwork itself lives in
 `src/mouselite/assets/`.
 
+Notebooks in `examples/` are rendered by
+[mkdocs-jupyter](https://github.com/danielfrg/mkdocs-jupyter) through a symlink in
+`docs/examples/`, with the outputs saved in the notebook (they are not re-run at build
+time). To add one, symlink it there and list it under `nav` in `mkdocs.yml`.
+
 Publishing is automatic: `.github/workflows/docs.yml` builds the site and deploys
-it to GitHub Pages on every push to `main` that touches `docs/` or `mkdocs.yml`
+it to GitHub Pages on every push to `main` that touches `docs/`, `examples/*.ipynb` or `mkdocs.yml`
 (or on demand from the Actions tab). The repository's Pages source must be set to
 "GitHub Actions" once, under Settings → Pages. A strict-build failure blocks the
 deploy, so the live site never has a broken link.
